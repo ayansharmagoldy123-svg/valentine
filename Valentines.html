@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 22px;
+      padding: 15px 40px;
+      margin: 10px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff3366;
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    #no {
+      background: white;
+      color: #ff3366;
+      position: fixed;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Baby, will you be my Valentine? 💖</h1>
+
+<button id="yes">YES 💕</button>
+<button id="no">NO 🙃</button>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  var noBtn = document.getElementById("no");
+  var yesBtn = document.getElementById("yes");
+  var music = document.getElementById("music");
+
+  function moveNo() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }
+
+  noBtn.onmouseover = moveNo;
+  noBtn.ontouchstart = moveNo;
+
+  setInterval(function () {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(function () { heart.remove(); }, 6000);
+  }, 400);
+
+  yesBtn.onclick = function () {
+    music.play();
+
+    document.body.innerHTML =
+      "<div style='height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff3366,#ff99ac);color:white;text-align:center;padding:30px;'>" +
+      "<h1 style='font-size:3rem;margin-bottom:20px;'>YAYYYY 💘🎉</h1>" +
+      "<p style='font-size:1.6rem;max-width:700px;line-height:1.6;'>" +
+      "You make my life so much better by being in it.<br>" +
+      "I love you forever ❤️" +
+      "</p>" +
+      "</div>";
+
+    for (var i = 0; i < 120; i++) {
+      var conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.top = "-10px";
+      conf.style.backgroundColor =
+        ["#ff3366","#ffd166","#06d6a0","#4cc9f0","#f72585"][Math.floor(Math.random()*5)];
+      conf.style.animationDuration = (2 + Math.random() * 2) + "s";
+      document.body.appendChild(conf);
+      setTimeout(function () { conf.remove(); }, 4000);
+    }
+  };
+
+  moveNo();
+</script>
+
+</body>
+</html>
